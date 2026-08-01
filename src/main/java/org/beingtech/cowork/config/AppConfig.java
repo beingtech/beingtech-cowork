@@ -1,0 +1,52 @@
+package org.beingtech.cowork.config;
+
+import com.google.inject.Inject;
+import com.google.inject.Singleton;
+
+import java.util.List;
+import java.util.Optional;
+
+@Singleton
+public class AppConfig {
+    private final PropertiesLoader propertiesLoader;
+
+    @Inject
+    public AppConfig(PropertiesLoader propertiesLoader) {
+        this.propertiesLoader = propertiesLoader;
+    }
+
+    public String getApplicationName() {
+        return propertiesLoader.getProperty("app.name");
+    }
+
+    public String getLlmModel() {
+        return propertiesLoader.getProperty("llm.model");
+    }
+
+    public Optional<String> getLlmApiKey() {
+        String apiKey = System.getenv("LLM_API_KEY");
+        if (apiKey == null || apiKey.isBlank()) {
+            apiKey = System.getenv("GOOGLE_API_KEY");
+        }
+
+        return Optional.ofNullable(apiKey)
+                .filter(key -> !key.isBlank());
+    }
+
+    public String getGithubMcpCommand() {
+        return propertiesLoader.getProperty("github.mcp.command");
+    }
+
+    public List<String> getGithubMcpArguments(){
+        return List.of(propertiesLoader.getProperty("github.mcp.args").split(","));
+    }
+
+    public McpTransportType getGithubMcpTransportType() {
+        return McpTransportType.from(
+                propertiesLoader.getProperty("github.mcp.transport"));
+    }
+
+    public String getGithubMcpUrl() {
+        return propertiesLoader.getProperty("github.mcp.url");
+    }
+}
