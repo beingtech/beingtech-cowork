@@ -39,10 +39,7 @@ public class CurrentTimeTool extends BaseTool {
     }
 
     @Override
-    public Single<Map<String, Object>> runAsync(
-            Map<String, Object> args,
-            ToolContext toolContext) {
-
+    public Single<Map<String, Object>> runAsync(Map<String, Object> args, ToolContext toolContext) {
         String now = ZonedDateTime.now()
                 .format(DateTimeFormatter.ISO_ZONED_DATE_TIME);
 

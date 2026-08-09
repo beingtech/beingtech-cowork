@@ -6,7 +6,6 @@ import com.google.inject.Inject;
 import com.google.inject.Singleton;
 import io.modelcontextprotocol.client.transport.ServerParameters;
 import org.beingtech.cowork.config.AppConfig;
-import org.beingtech.cowork.config.McpTransportType;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 

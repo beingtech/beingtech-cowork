@@ -11,6 +11,7 @@ import com.google.inject.Singleton;
 import io.reactivex.rxjava3.core.Flowable;
 import org.beingtech.cowork.agent.HelloWorldAgent;
 import org.beingtech.cowork.agent.github.GitHubAssistant;
+import org.beingtech.cowork.agent.rag.JimCorbettAgent;
 import org.beingtech.cowork.config.AppConfig;
 import org.beingtech.cowork.plugin.AdkTracingPlugin;
 import org.slf4j.Logger;
@@ -28,20 +29,24 @@ public class ChatSession {
     private final BaseSessionService sessionService;
     private final AppConfig appConfig;
     private final GitHubAssistant gitHubAssistant;
+    private final JimCorbettAgent jimCorbettAgent;
 
     @Inject
     public ChatSession(
             HelloWorldAgent helloWorldAgent,
             GitHubAssistant gitHubAssistant,
+            JimCorbettAgent jimCorbettAgent,
             BaseSessionService sessionService,
             AppConfig appConfig,
             AdkTracingPlugin  adkTracingPlugin) {
         this.gitHubAssistant = gitHubAssistant;
+        this.jimCorbettAgent = jimCorbettAgent;
         this.sessionService = sessionService;
         this.appConfig = appConfig;
         this.runner = Runner.builder()
                 //.agent(helloWorldAgent.getAgent())
-                .agent(gitHubAssistant.getAgent())
+                //.agent(gitHubAssistant.getAgent())
+                .agent(jimCorbettAgent.getAgent())
                 .appName(appConfig.getApplicationName())
                 .sessionService(sessionService)
                 .plugins(adkTracingPlugin)
@@ -73,7 +78,7 @@ public class ChatSession {
         }
         LOGGER.info("closing ChatSession");
         runner.close().blockingAwait();
-        gitHubAssistant.close();
+        //gitHubAssistant.close();
         LOGGER.info("ChatSession Closed");
     }
 

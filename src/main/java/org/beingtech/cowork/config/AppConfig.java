@@ -3,6 +3,7 @@ package org.beingtech.cowork.config;
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
 
+import java.nio.file.Path;
 import java.util.List;
 import java.util.Optional;
 
@@ -48,5 +49,29 @@ public class AppConfig {
 
     public String getGithubMcpUrl() {
         return propertiesLoader.getProperty("github.mcp.url");
+    }
+
+    public String getOllamaBaseUrl() {
+        return propertiesLoader.getProperty("ollama.base-url");
+    }
+
+    public String getOllamaEmbeddingModel() {
+        return propertiesLoader.getProperty("ollama.embedding-model");
+    }
+
+    public int getChunkingMaxSentencesPerChunk() {
+        return Integer.parseInt(propertiesLoader.getProperty("rag.chunking.max-sentences-per-chunk"));
+    }
+
+    public int getChunkingOverlapSentences() {
+        return Integer.parseInt(propertiesLoader.getProperty("rag.chunking.overlap-sentences"));
+    }
+
+    public Path getLuceneIndexPath() {
+        return Path.of(propertiesLoader.getProperty("rag.lucene.index-path"));
+    }
+
+    public Path getDocumentDirectory() {
+        return Path.of(propertiesLoader.getProperty("rag.indexing.src"));
     }
 }

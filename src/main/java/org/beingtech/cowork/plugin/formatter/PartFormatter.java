@@ -1,9 +1,9 @@
 package org.beingtech.cowork.plugin.formatter;
 
-import com.google.inject.Singleton;
 import com.google.genai.types.FunctionCall;
 import com.google.genai.types.FunctionResponse;
 import com.google.genai.types.Part;
+import com.google.inject.Singleton;
 
 import java.util.Map;
 
