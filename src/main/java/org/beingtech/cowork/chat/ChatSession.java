@@ -10,6 +10,7 @@ import com.google.inject.Inject;
 import com.google.inject.Singleton;
 import io.reactivex.rxjava3.core.Flowable;
 import org.beingtech.cowork.agent.HelloWorldAgent;
+import org.beingtech.cowork.agent.adversarial.SnowflakeAdversarialQueryGeneratorAgent;
 import org.beingtech.cowork.agent.github.GitHubAssistant;
 import org.beingtech.cowork.agent.rag.JimCorbettAgent;
 import org.beingtech.cowork.config.AppConfig;
@@ -30,23 +31,27 @@ public class ChatSession {
     private final AppConfig appConfig;
     private final GitHubAssistant gitHubAssistant;
     private final JimCorbettAgent jimCorbettAgent;
+    private final SnowflakeAdversarialQueryGeneratorAgent snowflakeAdversarialQueryGeneratorAgent;
 
     @Inject
     public ChatSession(
             HelloWorldAgent helloWorldAgent,
             GitHubAssistant gitHubAssistant,
+            SnowflakeAdversarialQueryGeneratorAgent snowflakeAdversarialQueryGeneratorAgent,
             JimCorbettAgent jimCorbettAgent,
             BaseSessionService sessionService,
             AppConfig appConfig,
             AdkTracingPlugin  adkTracingPlugin) {
         this.gitHubAssistant = gitHubAssistant;
+        this.snowflakeAdversarialQueryGeneratorAgent = snowflakeAdversarialQueryGeneratorAgent;
         this.jimCorbettAgent = jimCorbettAgent;
         this.sessionService = sessionService;
         this.appConfig = appConfig;
         this.runner = Runner.builder()
                 //.agent(helloWorldAgent.getAgent())
                 //.agent(gitHubAssistant.getAgent())
-                .agent(jimCorbettAgent.getAgent())
+                //.agent(jimCorbettAgent.getAgent())
+                .agent(snowflakeAdversarialQueryGeneratorAgent.getAgent())
                 .appName(appConfig.getApplicationName())
                 .sessionService(sessionService)
                 .plugins(adkTracingPlugin)

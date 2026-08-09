@@ -24,6 +24,10 @@ public class AppConfig {
         return propertiesLoader.getProperty("llm.model");
     }
 
+    public String getLlmHighThroughputModel() {
+        return propertiesLoader.getProperty("llm.high-throughput-model");
+    }
+
     public Optional<String> getLlmApiKey() {
         String apiKey = System.getenv("LLM_API_KEY");
         if (apiKey == null || apiKey.isBlank()) {
