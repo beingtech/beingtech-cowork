@@ -9,5 +9,5 @@ import java.util.List;
 @ImplementedBy(LuceneVectorStore.class)
 public interface  VectorStore {
     void store(List<ChunkEmbedding> embeddings);
-    List<ChunkSearchResult> search(float[] queryEmbedding, int topK);
+    List<ChunkSearchResult> search(String query, float[] queryEmbedding, int topK);
 }

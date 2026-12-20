@@ -1,0 +1,441 @@
+/* =====================================================
+   Global styles
+   ===================================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f5f6fa;
+    color: #202124;
+}
+
+body {
+    min-height: 100vh;
+}
+
+/* =====================================================
+   Application layout
+   ===================================================== */
+
+.app-container {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* Application header */
+
+.app-header {
+    height: 70px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    padding: 0 28px;
+    background: #ffffff;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.brand h1 {
+    margin: 0;
+    font-size: 21px;
+    color: #3549a8;
+}
+
+.brand span {
+    display: block;
+    margin-top: 4px;
+    font-size: 12px;
+    color: #6b7280;
+}
+
+/* Main application area */
+
+.app-main {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+}
+
+/* =====================================================
+   Sidebar
+   ===================================================== */
+
+.sidebar {
+    width: 280px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    background: #ffffff;
+    border-right: 1px solid #e5e7eb;
+}
+
+.sidebar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.sidebar-header h2 {
+    margin: 0;
+    font-size: 17px;
+}
+
+#agent-count {
+    font-size: 12px;
+    color: #6b7280;
+}
+
+.agent-list {
+    flex: 1;
+    overflow-y: auto;
+    padding: 12px;
+}
+
+
+/* =====================================================
+   Agent sidebar items
+   ===================================================== */
+
+.agent-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.agent-item {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+
+    padding: 13px 14px;
+
+    border: 1px solid transparent;
+    border-radius: 9px;
+
+    background: transparent;
+    color: #202124;
+
+    text-align: left;
+    cursor: pointer;
+
+    transition: background 0.2s, border-color 0.2s;
+}
+
+.agent-item:hover {
+    background: #f3f5fc;
+    border-color: #e5e7eb;
+}
+
+.agent-item.active {
+    background: #edf0ff;
+    border-color: #cbd3ff;
+}
+
+.agent-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: #303747;
+}
+
+.agent-category {
+    font-size: 11px;
+    color: #6b7280;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.agent-item.active .agent-name {
+    color: #3549a8;
+}
+
+.agent-item.active .agent-category {
+    color: #5969b5;
+}
+
+
+.loading {
+    color: #6b7280;
+    font-size: 13px;
+}
+
+/* =====================================================
+   Workspace
+   ===================================================== */
+
+.workspace {
+    flex: 1;
+    min-width: 0;
+    min-height: 0;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.welcome-screen {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: #6b7280;
+}
+
+.welcome-screen h2 {
+    color: #202124;
+    margin-bottom: 8px;
+}
+
+/* =====================================================
+   Chat workspace
+   ===================================================== */
+
+.agent-details {
+    height: 100%;
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    border: none;
+    background: transparent;
+}
+
+.agent-details.hidden,
+.welcome-screen.hidden {
+    display: none;
+}
+
+.chat-header {
+    flex-shrink: 0;
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    padding: 18px 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+}
+
+.chat-header h2 {
+    margin: 0;
+    font-size: 19px;
+}
+
+.chat-header p {
+    margin: 6px 0 0;
+    color: #6b7280;
+    font-size: 13px;
+}
+
+.chat-messages {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 24px 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.empty-chat {
+    margin: auto;
+    text-align: center;
+    color: #6b7280;
+}
+
+.empty-chat h3 {
+    color: #374151;
+}
+
+.message {
+    max-width: 75%;
+    padding: 13px 16px;
+    border-radius: 12px;
+    line-height: 1.6;
+    font-size: 14px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.message.user {
+    align-self: flex-end;
+    background: #e8edff;
+    color: #202938;
+}
+
+.message.agent {
+    align-self: flex-start;
+    background: white;
+    border: 1px solid #e5e7eb;
+    color: #202124;
+}
+
+/* Message composer */
+
+.chat-composer {
+    flex-shrink: 0;
+    display: flex;
+    align-items: flex-end;
+    gap: 12px;
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 12px;
+}
+
+.chat-composer textarea {
+    flex: 1;
+    border: none;
+    outline: none;
+    resize: vertical;
+    min-height: 42px;
+    max-height: 140px;
+    padding: 10px;
+    font-family: inherit;
+    font-size: 14px;
+}
+
+.chat-composer button {
+    border: none;
+    border-radius: 8px;
+    background: #3549a8;
+    color: white;
+    padding: 12px 22px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.chat-composer button:hover {
+    background: #293b91;
+}
+
+.chat-composer button:disabled {
+    background: #9ca3af;
+    cursor: not-allowed;
+}
+
+/* =====================================================
+   Responsive layout
+   ===================================================== */
+
+@media (max-width: 650px) {
+
+    .app-header {
+        padding: 0 16px;
+    }
+
+    .sidebar {
+        width: 110px;
+    }
+
+    .workspace {
+        padding: 12px;
+    }
+
+    .chat-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .message {
+        max-width: 90%;
+    }
+}
+
+/* Collapsible tool activity */
+
+.tool-activity {
+    margin-bottom: 12px;
+    padding: 9px 12px;
+    background: #f5f6f8;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    font-size: 13px;
+}
+
+.tool-activity summary {
+    cursor: pointer;
+    font-weight: 600;
+    color: #475569;
+    user-select: none;
+}
+
+.tool-list {
+    margin: 8px 0 2px;
+    padding-left: 22px;
+    color: #64748b;
+}
+
+.tool-list li {
+    padding: 3px 0;
+    font-family: monospace;
+}
+
+.agent-response {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Agent activity indicator */
+
+.agent-activity {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-top: 8px;
+    color: #64748b;
+    font-size: 13px;
+}
+
+.activity-dots {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.activity-dots span {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #64748b;
+    animation: activity-pulse 1.2s infinite ease-in-out;
+}
+
+.activity-dots span:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.activity-dots span:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+@keyframes activity-pulse {
+    0%, 60%, 100% {
+        opacity: 0.3;
+        transform: translateY(0);
+    }
+
+    30% {
+        opacity: 1;
+        transform: translateY(-4px);
+    }
+}

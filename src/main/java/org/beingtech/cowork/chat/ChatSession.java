@@ -49,9 +49,9 @@ public class ChatSession {
         this.appConfig = appConfig;
         this.runner = Runner.builder()
                 //.agent(helloWorldAgent.getAgent())
-                //.agent(gitHubAssistant.getAgent())
+                .agent(gitHubAssistant.getAgent())
                 //.agent(jimCorbettAgent.getAgent())
-                .agent(snowflakeAdversarialQueryGeneratorAgent.getAgent())
+                //.agent(snowflakeAdversarialQueryGeneratorAgent.getAgent())
                 .appName(appConfig.getApplicationName())
                 .sessionService(sessionService)
                 .plugins(adkTracingPlugin)
@@ -83,7 +83,7 @@ public class ChatSession {
         }
         LOGGER.info("closing ChatSession");
         runner.close().blockingAwait();
-        //gitHubAssistant.close();
+        gitHubAssistant.close();
         LOGGER.info("ChatSession Closed");
     }
 

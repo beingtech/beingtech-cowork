@@ -13,6 +13,7 @@ public final class RAGConstants {
         public static final String TEXT = "text";
         public static final String EMBEDDING = "embedding";
         public static final String PDF_EXTENSION = ".pdf";
+        public static final String SEARCHABLE_TEXT = "searchableText";
 
         private Lucene() {
         }

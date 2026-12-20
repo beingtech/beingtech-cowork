@@ -24,6 +24,6 @@ public final class DefaultSearchResultRetriever implements SearchResultRetriever
     @Override
     public List<ChunkSearchResult> retrieve(String query, int topK) {
         float[] queryEmbedding = ollamaClient.embed(query);
-        return vectorStore.search(queryEmbedding, topK);
+        return vectorStore.search(query, queryEmbedding, topK);
     }
 }

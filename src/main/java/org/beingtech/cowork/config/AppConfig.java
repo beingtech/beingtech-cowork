@@ -78,4 +78,18 @@ public class AppConfig {
     public Path getDocumentDirectory() {
         return Path.of(propertiesLoader.getProperty("rag.indexing.src"));
     }
+
+    public ApplicationMode getApplicationMode() {
+        return ApplicationMode.from(
+                propertiesLoader.getProperty("app.mode"));
+    }
+
+    public String getHttpServerHost() {
+        return propertiesLoader.getProperty("http.server.host");
+    }
+
+    public int getHttpServerPort() {
+        return Integer.parseInt(
+                propertiesLoader.getProperty("http.server.port"));
+    }
 }
